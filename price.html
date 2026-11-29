@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オプション・料金｜こめっとレンタカー</title>
+<meta name="description" content="こめっとレンタカーの基本料金（税込）、ハイシーズンの期間、オプション、空港・宿泊施設への送迎の料金のご案内です。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="price">
+<main>
+  <div class="wrap">
+    <div class="pagehead">
+      <span class="eyebrow">PRICE &amp; OPTIONS</span>
+      <h1>オプション・料金</h1>
+      <p>料金はすべて税込です。空車の状況と見積りは、<a href="calendar.html">空車カレンダー</a>で確認できます（目安です）。</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="block-title">基本料金（税込）</h2>
+      <p class="block-sub">返却予定の時間を過ぎると、24時間ごとに延長料金がかかります。</p>
+      <div class="card">
+        <div class="table-wrap">
+          <table class="price">
+            <thead><tr><th>シーズン</th><th class="num">2時間まで</th><th class="num">8時間まで</th><th class="num">24時間まで</th><th class="num">延長（24時間ごと）</th></tr></thead>
+            <tbody>
+              <tr><td><span class="season regular">通常期</span></td><td class="num" data-price="base.regular.h2"></td><td class="num" data-price="base.regular.h8"></td><td class="num" data-price="base.regular.h24"></td><td class="num" data-price="base.regular.ext"></td></tr>
+              <tr><td><span class="season peak">ハイシーズン</span></td><td class="num" data-price="base.peak.h2"></td><td class="num" data-price="base.peak.h8"></td><td class="num" data-price="base.peak.h24"></td><td class="num" data-price="base.peak.ext"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin:12px 0 0">シーズンは、24時間ごとの区切りの開始日で判断します。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="block-title">ハイシーズンの期間</h2>
+      <p class="block-sub">それ以外の期間は、通常期です。</p>
+      <div class="card"><ul class="plain" id="peak-list"></ul></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="block-title">オプション・送迎（税込）</h2>
+      <p class="block-sub">ご予約のときに、公式LINEでお申し付けください。</p>
+      <div class="card">
+        <div class="opt-list">
+          <div class="opt-row"><div><div class="opt-name">NOC・免責補償</div><div class="opt-desc">車両補償の免責額（10万円）を免除します。詳しくは<a href="insurance.html">保険・補償</a>をご覧ください。</div></div><div class="opt-price"><span data-price="options.noc.price"></span><small>24時間ごと</small></div></div>
+          <div class="opt-row"><div><div class="opt-name">チャイルドシート / ジュニアシート</div><div class="opt-desc">ご利用期間中の貸出。台数のご希望があれば、ご予約のときにお伝えください。</div></div><div class="opt-price"><span data-price="options.childseat.price"></span><small>期間中・1台</small></div></div>
+          <div class="opt-row"><div><div class="opt-name">ベビーカー</div><div class="opt-desc">ご利用期間中の貸出。必要な場合は、ご予約のときにお申し付けください。</div></div><div class="opt-price"><span data-price="options.stroller.price"></span><small>期間中・1台</small></div></div>
+          <div class="opt-row"><div><div class="opt-name">宮古空港 送迎</div><div class="opt-desc">お迎え・お送りとも対応します。</div></div><div class="opt-price"><span data-price="options.miyakoAirport.price"></span></div></div>
+          <div class="opt-row"><div><div class="opt-name">下地島空港 送迎</div><div class="opt-desc">お迎え・お送りそれぞれに、片道料金がかかります。</div></div><div class="opt-price"><span data-price="options.shimojiAirport.price"></span><small>片道</small></div></div>
+          <div class="opt-row"><div><div class="opt-name">宿泊施設への送迎</div><div class="opt-desc">事前のご相談が必要です。送迎料は距離に応じて決まり、片道の最大は表示の金額が目安です。提示する送迎料をお支払いください。</div></div><div class="opt-price">要相談<small>最大 <span data-price="options.hotelMax.price"></span></small></div></div>
+        </div>
+      </div>
+      <p class="note">お支払いは、現金、クレジットカード、楽天ペイ（R Pay）がご利用いただけます。ご利用当日にお預かりします。ご予約の前に、<a href="terms.html">貸渡約款</a>をご確認ください。</p>
+      <div class="btn-row" style="margin-top:18px">
+        <a class="btn btn-primary" data-line href="#">公式LINEで相談する</a>
+        <a class="btn btn-ghost" href="calendar.html">空車と見積りを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="seat-only">
+    <div class="wrap">
+      <h2 class="block-title">チャイルドシート・ジュニアシートだけ借りたい方へ</h2>
+      <p class="block-sub">車をお借りにならない方も、チャイルドシートとジュニアシートだけをお借りいただけます。</p>
+      <div class="card">
+        <div class="opt-list">
+          <div class="opt-row"><div><div class="opt-name">チャイルドシート / ジュニアシートのみ</div><div class="opt-desc">貸出用に2台ご用意しています（車をお借りになる方の分とは別です）。24時間を超えると、24時間ごとに同じ料金を加算します。</div></div><div class="opt-price"><span data-price="options.seatOnly.price"></span><small>24時間ごと（税込）</small></div></div>
+        </div>
+        <ul class="plain" style="margin-top:14px">
+          <li>受け渡しと返却の場所・時間は、お客様と相談して決めます。送迎料はかかりません。</li>
+          <li>ご予約・ご相談は、公式LINE、または「こめっとレンタカー」の<a href="https://www.instagram.com/kometto_rentacar/">Instagram</a>・<a href="https://www.threads.com/@kometto_rentacar">Threads</a>（@kometto_rentacar）のDMで受け付けています。</li>
+          <li>破損・汚損があった場合は、実費をご請求します。</li>
+          <li>台数に限りがあるため、ご都合によってはお貸しできない場合があります。</li>
+        </ul>
+        <p class="note" style="margin:12px 0 0">車をお借りになる方は、チャイルドシート・ジュニアシートの料金が上の「オプション」の金額です。このご案内は、車を借りない方向けです。この貸出には、貸渡約款（車の貸渡しの約款）はあてはまりません。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/prices.js"></script>
+<script src="assets/common.js"></script>
+<script>
+  window.komet.fill();
+  var ul = document.getElementById("peak-list");
+  window.KOMET_PRICES.peakPeriods.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+</script>
+</body>
+</html>

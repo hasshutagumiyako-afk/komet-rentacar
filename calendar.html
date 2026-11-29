@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空車カレンダー＆お見積り｜こめっとレンタカー</title>
+<meta name="description" content="こめっとレンタカーの空車カレンダーと、料金のお見積り（税込）です。ご予約は公式LINEで受け付けています。空車の状況は目安です。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/calendar.css">
+</head>
+<body data-page="calendar">
+<main>
+<div class="cal-wrap">
+
+  <div class="tabbar">
+    <button type="button" class="tab-btn active" id="tabBtnCalendar">① 空車カレンダー</button>
+    <button type="button" class="tab-btn" id="tabBtnEstimate">② 料金見積もり</button>
+  </div>
+
+  <!-- ① 空車カレンダー -->
+  <section id="screenCalendar">
+    <div class="topbar">
+      <h1>空車カレンダー</h1>
+      <div class="today-chip"><span class="dot" id="todayDot"></span><span id="todayText">読み込み中…</span></div>
+    </div>
+
+    <div class="instruction"><span class="num">1</span><span>貸出日と返却日を、カレンダーの日付をタップして選んでください。〇の日だけ選べます。×の日は予約不可のため、選べません。</span></div>
+
+    <div class="card">
+      <div class="month-nav">
+        <button id="prevBtn" aria-label="前の月へ" type="button">‹</button>
+        <h2 id="monthLabel"></h2>
+        <button id="nextBtn" aria-label="次の月へ" type="button">›</button>
+      </div>
+
+      <div class="season-banner" id="seasonBanner" hidden><span class="bar"></span><span id="seasonBannerText"></span></div>
+
+      <div class="weekday-row">
+        <span class="sun">日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span class="sat">土</span>
+      </div>
+
+      <div class="grid" id="calendarGrid"></div>
+
+      <div class="msg-box" id="msgBox" hidden></div>
+
+      <div class="selection-panel" id="selectionPanel">
+        <div class="sel-row">
+          <span class="sel-label">貸出日</span>
+          <span class="sel-value placeholder" id="selStartText">カレンダーで選んでください</span>
+        </div>
+        <div class="sel-row">
+          <span class="sel-label">返却日</span>
+          <span class="sel-value placeholder" id="selEndText">貸出日を選ぶと選べます</span>
+        </div>
+        <div class="time-field">
+          <label class="time-field-label" for="pickupTime">貸出時刻（営業時間 9:00〜19:00）</label>
+          <div class="time-controls"><input type="time" id="pickupTime" min="09:00" max="19:00" step="1800" value="09:00"></div>
+        </div>
+        <div class="time-field">
+          <label class="time-field-label" for="returnTime">返却時刻（営業時間 9:00〜19:00）</label>
+          <div class="time-controls"><input type="time" id="returnTime" min="09:00" max="19:00" step="1800" value="17:00"></div>
+        </div>
+        <div class="sel-actions">
+          <button type="button" class="reset-link" id="resetBtn">選び直す</button>
+          <button type="button" class="proceed-btn" id="proceedBtn" disabled>この日程で見積もりへ進む →</button>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-row">
+          <span class="legend-row-label">予約状況</span>
+          <span class="legend-item"><span class="swatch status-available">〇</span>空車</span>
+          <span class="legend-item"><span class="swatch status-occupied">×</span>予約不可</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-row-label">料金シーズン</span>
+          <span class="legend-item"><span class="swatch season-peak"></span>ハイシーズン</span>
+          <span class="legend-item"><span class="swatch season-regular"></span>通常期</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footnote">
+      <p>このカレンダーは、車の予約の「状況」だけを表示します。お名前・ご連絡先などの個人情報は表示されません。</p>
+      <p>空車の状況は目安です。ご予約は、公式LINEでご連絡のうえ、確定のご連絡で成立します。</p>
+      <p>ハイシーズン（日付の上の色の帯）：春休み（3/20〜4/5）・ゴールデンウィーク（4/29〜5/6）・7月・8月・年末年始（12/28〜1/3）。料金は<button type="button" class="linklike" id="footnoteEstimateLink">料金見積もり</button>で確認できます。</p>
+      <p>表示期間：今月から3か月先まで（合計4か月分）。</p>
+      <p id="syncNote">最終更新：取得中…</p>
+    </div>
+  </section>
+
+  <!-- ② 料金見積もり -->
+  <section id="screenEstimate" hidden>
+    <div class="est-hero">
+      <span class="eyebrow" style="display:block;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--ocean);margin-bottom:6px">ESTIMATE</span>
+      <h1>料金見積もり</h1>
+      <p id="heroLede">ご利用の条件を選ぶと、概算のお見積り金額（税込）が表示されます。正式な金額は、ご予約の確定のときにご案内します。</p>
+
+      <button type="button" class="avail-banner" id="availBanner">
+        <div class="avail-banner-icon" id="availBannerIcon">📅</div>
+        <div class="avail-banner-body">
+          <div class="avail-banner-title" id="availBannerTitle">まず、空車カレンダーで日程をご確認ください</div>
+          <div class="avail-banner-desc" id="availBannerDesc">この見積もりは、料金の自動計算だけです。空車の状況とは連動していません。ご希望の日程が空いているか、カレンダーで確認してからお見積りください。</div>
+        </div>
+        <div class="avail-banner-arrow">→</div>
+      </button>
+    </div>
+
+    <div class="est-main">
+      <div class="card">
+        <h2 class="card-title">ご利用シーズン</h2>
+        <div class="field">
+          <div class="duration-readout"><span class="label">自動判定</span><span class="value" id="season-value">—</span></div>
+          <p class="field-hint">貸出日時から24時間ごとに区切り、それぞれの区切りが始まる日のシーズンで料金を計算します。</p>
+          <p class="field-hint">ハイシーズン：春休み（3/20〜4/5）・ゴールデンウィーク（4/29〜5/6）・7月・8月・年末年始（12/28〜1/3）</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">貸出・返却の日時</h2>
+        <div class="field">
+          <div class="dt-row">
+            <div class="dt-field"><label for="start-dt">貸出日時</label><input type="datetime-local" id="start-dt"></div>
+            <div class="dt-field"><label for="end-dt">返却日時</label><input type="datetime-local" id="end-dt"></div>
+          </div>
+          <div class="duration-readout" id="duration-box"><span class="label">ご利用時間</span><span class="value" id="duration-value">—</span></div>
+          <div class="dt-warning" id="dtWarning"><span>⚠</span><span>入力した日時が選べても、空車でない場合があります。上のカレンダーで空車を確認した日程を入力してください。</span></div>
+          <p class="field-hint" id="lockedNote" hidden>この日時は、カレンダーで選んだものです。変えるときは、カレンダーからやり直してください。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">オプション</h2>
+        <label class="opt-check">
+          <input type="checkbox" id="opt-cdw">
+          <div class="opt-body"><div class="opt-name">NOC・免責補償</div><div class="opt-desc">車両補償の免責額（10万円）を免除します。24時間ごとの料金です。</div></div>
+          <div class="opt-price" id="price-noc">¥1,100<small>24時間ごと</small></div>
+        </label>
+        <label class="opt-check">
+          <input type="checkbox" id="opt-seat">
+          <div class="opt-body"><div class="opt-name">チャイルドシート／ジュニアシート</div><div class="opt-desc">ご利用期間中、1台分の料金です。</div></div>
+          <div class="opt-price" id="price-seat">¥1,100<small>期間中</small></div>
+        </label>
+        <label class="opt-check">
+          <input type="checkbox" id="opt-stroller">
+          <div class="opt-body"><div class="opt-name">ベビーカー</div><div class="opt-desc">ご利用期間中、1台分の料金です。</div></div>
+          <div class="opt-price" id="price-stroller">¥1,100<small>期間中</small></div>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">送迎</h2>
+        <div class="field">
+          <div class="shuttle-grid">
+            <div class="shuttle-field">
+              <label for="pickup-place">お迎え場所</label>
+              <select id="pickup-place">
+                <option value="miyako">宮古空港（無料）</option>
+                <option value="shimoji" class="shimoji-opt">下地島空港</option>
+                <option value="hotel">宿泊施設（要相談）</option>
+              </select>
+            </div>
+            <div class="shuttle-field">
+              <label for="dropoff-place">お送り場所</label>
+              <select id="dropoff-place">
+                <option value="miyako">宮古空港（無料）</option>
+                <option value="shimoji" class="shimoji-opt">下地島空港</option>
+                <option value="hotel">宿泊施設（要相談）</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-label">お見積り金額（税込）</div>
+        <div class="result-total"><small>¥</small><span id="total-value">—</span></div>
+        <div class="result-sub" id="result-sub"></div>
+        <div class="breakdown" id="breakdown"></div>
+        <button type="button" class="proceed-btn" id="proceed-btn">この内容をLINEで相談する</button>
+      </div>
+
+      <div class="notice-box" id="consult-notice" hidden>
+        <b>宿泊施設への送迎を選んでいます</b>
+        送迎料金は距離によって決まるため、上の見積もりには含まれていません（片道の最大は、<a href="price.html">オプション・料金</a>をご覧ください）。正式な送迎料金は、ご予約のときにご案内します。
+      </div>
+
+      <div class="foot-note">
+        この見積もりは概算です。延長やオプションの追加などで、実際の金額が変わることがあります。
+        <ul>
+          <li>金額はすべて税込です。基本料金・オプションは、<a href="price.html">オプション・料金</a>のとおりです。</li>
+          <li>24時間を超えるご利用は、24時間ごとに延長料金がかかります。</li>
+          <li>お支払いは、現金、クレジットカード、楽天ペイ（R Pay）がご利用いただけます。</li>
+          <li>ご予約の前に、<a href="terms.html">貸渡約款</a>をご確認ください。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <h2 id="modal-title">この内容を公式LINEに送ってください</h2>
+          <button type="button" class="modal-close" id="modal-close" aria-label="閉じる">✕</button>
+        </div>
+        <p class="modal-lede">下の内容をコピーして、公式LINEのトークに貼り付けて送ってください。空車を確認して、お返事します。確定のご連絡で、ご予約が成立します。</p>
+        <textarea id="summary-text" class="summary-text" readonly rows="14"></textarea>
+        <div class="modal-actions">
+          <button type="button" class="copy-btn" id="copy-btn">この内容をコピーする</button>
+          <a class="line-btn" data-line href="#">公式LINEを開く</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<script src="assets/prices.js"></script>
+<script src="assets/bookings.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/calendar.js"></script>
+</body>
+</html>

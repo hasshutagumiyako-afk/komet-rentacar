@@ -1,0 +1,161 @@
+:root{
+  --ink:#0B3B45; --ink-soft:#4C7480; --paper:#FFFFFF; --cream:#FDF7E8;
+  --surface-sunken:#F2FBFA; --line:#D9EFEC; --ocean-pale:#DFF6F1; --ocean:#0FA79B;
+  --ocean-deep:#0A5C66; --sky:#22A6D1; --star:#FFD84D; --coral:#FF7A59;
+  --line-green:#06C755;
+  --shadow:0 1px 2px rgba(10,92,102,.05),0 10px 28px -14px rgba(10,92,102,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;line-height:1.8}
+h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",system-ui,sans-serif;text-wrap:balance;margin:0;line-height:1.4}
+a{color:var(--ocean-deep)}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* header */
+.site-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.site-header .bar{max-width:1000px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:12px}
+.site-header .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);flex:none}
+.site-header .brand img{width:44px;height:auto}
+.site-header .brand span{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px;white-space:nowrap}
+.site-nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px 0}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{flex:none;text-decoration:none;font-size:12.5px;font-weight:700;color:var(--ink-soft);background:var(--surface-sunken);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.site-nav a:hover{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+.site-nav a.current{background:var(--ocean-deep);color:#fff;border-color:var(--ocean-deep)}
+.btn-line{flex:none;display:inline-block;text-decoration:none;background:var(--line-green);color:#fff;font-weight:700;font-size:13px;border-radius:999px;padding:8px 14px;white-space:nowrap}
+.btn-line:hover{filter:brightness(.95)}
+
+/* buttons */
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:13px 26px;border:2px solid transparent}
+.btn-primary{background:var(--line-green);color:#fff}
+.btn-ghost{background:#fff;color:var(--ocean-deep);border-color:var(--ocean-deep)}
+.btn:hover{filter:brightness(.96)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero */
+.hero{position:relative;color:#fff;background:#0B3B45}
+.hero img.bg{width:100%;height:min(70vh,520px);object-fit:cover;object-position:60% 55%;opacity:.9}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,59,69,.15) 0%,rgba(11,59,69,.72) 100%)}
+.hero .copy{position:absolute;left:0;right:0;bottom:0;padding:0 20px 32px}
+.hero .copy .in{max-width:860px;margin:0 auto}
+.hero .eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--star);margin-bottom:6px}
+.hero h1{font-size:clamp(26px,6vw,40px);font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.hero p{margin:10px 0 18px;font-size:15px;max-width:34em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+
+/* sections */
+section.block{padding:48px 0 12px}
+section.block.sunken{background:var(--surface-sunken);padding-bottom:48px;margin-top:24px}
+.block-title{font-size:22px;font-weight:900;margin-bottom:6px}
+.block-sub{color:var(--ink-soft);font-size:14px;margin:0 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.feature .no{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--star);color:var(--ink);font-weight:900;align-items:center;justify-content:center;font-family:"Zen Maru Gothic",sans-serif;margin-bottom:10px}
+.feature h3{font-size:16px;margin-bottom:6px;color:var(--ocean-deep)}
+.feature p{margin:0;font-size:13.5px;color:var(--ink)}
+.note{font-size:12.5px;color:var(--ink-soft)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.split img{border-radius:16px;box-shadow:var(--shadow)}
+.stars{position:relative;color:#fff;text-align:center;background:#0b1530}
+.stars img{width:100%;height:280px;object-fit:cover;opacity:.85}
+.stars .copy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px}
+.stars h2{font-size:clamp(20px,4.5vw,28px);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.cta{background:var(--cream);text-align:center;padding:48px 20px;margin-top:40px}
+.cta h2{font-size:22px;margin-bottom:8px}
+.cta p{margin:0 0 20px;color:var(--ink-soft)}
+.pagehead{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+.pagehead .eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--ocean);margin-bottom:6px}
+.pagehead h1{font-size:28px;font-weight:900}
+.pagehead p{margin:10px 0 0;color:var(--ink-soft);font-size:14px;max-width:54ch}
+dl.spec{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 20px;margin:16px 0 0}
+dl.spec div{border-top:1px solid var(--line);padding-top:8px;font-size:13.5px}
+dl.spec dt{color:var(--ink-soft);font-size:11.5px}
+dl.spec dd{margin:0;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:12px;font-weight:600;color:var(--ocean-deep);background:var(--ocean-pale);border-radius:999px;padding:4px 10px}
+
+/* footer */
+.site-footer{margin-top:0;background:var(--ocean-deep);color:#E4F6F2;padding:36px 20px 28px;font-size:13px}
+.site-footer .in{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between}
+.site-footer .biz{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;color:#fff;margin-bottom:4px}
+.site-footer a{color:#fff}
+.site-footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px}
+.site-footer .copy{width:100%;border-top:1px solid rgba(255,255,255,.2);padding-top:14px;font-size:12px;color:#B8DDD8}
+
+@media (max-width:720px){
+  .grid3{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .site-header .brand span{display:none}
+  .hero img.bg{height:60vh}
+  dl.spec{grid-template-columns:1fr 1fr}
+}
+
+/* tables, lists, faq (added) */
+.table-wrap{overflow-x:auto}
+table.price{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+table.price th,table.price td{text-align:left;padding:12px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.price thead th{font-size:12px;color:var(--ink-soft);font-weight:700}
+table.price td.num,table.price th.num{text-align:right;font-weight:700}
+table.price tbody tr:last-child td{border-bottom:none}
+.season{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.season.regular{background:var(--ocean-pale);color:var(--ocean-deep)}
+.season.peak{background:#FFEDE7;color:#B24A31}
+.opt-list{display:flex;flex-direction:column}
+.opt-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.opt-row:last-child{border-bottom:none;padding-bottom:0}
+.opt-row:first-child{padding-top:0}
+.opt-name{font-weight:700;font-size:14.5px}
+.opt-desc{font-size:12.5px;color:var(--ink-soft);margin-top:3px;max-width:42ch}
+.opt-price{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;color:var(--ocean-deep);white-space:nowrap;text-align:right}
+.opt-price small{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:600;font-size:11px;color:var(--ink-soft)}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:14px}
+.step .mark{display:flex;flex-direction:column;align-items:center;flex:none}
+.step .dot{width:30px;height:30px;border-radius:50%;background:var(--ocean);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .bar{width:2px;flex:1;background:var(--line);margin:2px 0}
+.step:last-child .bar{display:none}
+.step .body{padding-bottom:20px}
+.step:last-child .body{padding-bottom:0}
+.step .t{font-weight:700}
+.step .d{font-size:13.5px;color:var(--ink-soft)}
+ul.plain{margin:0;padding-left:1.2em}
+ul.plain li{margin-bottom:6px}
+.emergency{background:var(--ocean-deep);color:#fff;border-radius:16px;padding:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.emergency .ttl{font-size:13px;font-weight:700;color:var(--ocean-pale);margin-bottom:4px}
+.emergency .phone{font-size:24px;font-weight:900;font-family:"Zen Maru Gothic",sans-serif}
+.emergency a{color:#fff}
+.notice{font-size:12.5px;background:var(--ocean-pale);border-radius:10px;padding:8px 12px;color:var(--ocean-deep);font-weight:600;margin-top:14px;display:inline-block}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:var(--surface-sunken);border:1px solid var(--line);border-radius:14px;padding:16px 14px}
+.tile .l{font-size:12px;color:var(--ink-soft);font-weight:600;margin-bottom:6px}
+.tile .v{font-size:20px;font-weight:900;color:var(--ocean-deep);font-family:"Zen Maru Gothic",sans-serif}
+.tile .n{font-size:12px;color:var(--ink-soft);margin-top:6px}
+.cdw{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--ocean-pale);border-radius:14px;padding:18px}
+.cdw .p{font-family:"Zen Maru Gothic",sans-serif;font-size:26px;font-weight:900;color:var(--ocean-deep);white-space:nowrap}
+.cdw .p small{font-size:13px;font-weight:700}
+.cdw .t{flex:1;min-width:200px;font-size:14px}
+.noc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.noc div{border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.noc .c{font-size:12.5px;color:var(--ink-soft);margin-bottom:6px}
+.noc .a{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;font-weight:900}
+.x-list{display:flex;flex-direction:column;gap:8px}
+.x-list div{display:flex;gap:8px;font-size:14px}
+.x-list b{color:var(--coral);flex:none}
+.catnav{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+.catnav a{text-decoration:none;font-size:12.5px;font-weight:700;color:var(--ink-soft);background:var(--surface-sunken);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.catnav a:hover{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+details.q{border-bottom:1px solid var(--line);padding:4px 0}
+details.q:last-child{border-bottom:none}
+details.q summary{cursor:pointer;font-weight:700;font-size:15px;padding:12px 0;list-style:none;display:flex;gap:10px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"Q";flex:none;width:24px;height:24px;border-radius:50%;background:var(--ocean-pale);color:var(--ocean-deep);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+details.q .a{display:flex;gap:10px;font-size:14px;color:var(--ink-soft);padding:0 0 14px}
+details.q .a::before{content:"A";flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface-sunken);color:var(--ink-soft);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.terms h2{font-size:17px;margin:28px 0 8px;color:var(--ocean-deep)}
+.terms p{margin:0 0 10px;font-size:14px}
+@media (max-width:720px){.tiles{grid-template-columns:1fr}.noc{grid-template-columns:1fr}.opt-row{flex-direction:column}.opt-price{text-align:left}}
+
+h1,h2,h3,.block-title{word-break:auto-phrase;overflow-wrap:anywhere}

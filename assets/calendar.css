@@ -1,0 +1,168 @@
+/* 空車カレンダー＆お見積りのページ用。共通の色は style.css の変数を使う。 */
+:root{
+  --status-available-bg:#FFFFFF; --status-available-fg:#0B3B45;
+  --status-occupied-bg:#0A5C66; --status-occupied-fg:#FFFFFF;
+  --coral-pale:#FFEDE7;
+}
+[hidden]{display:none !important}
+.cal-wrap{max-width:640px;margin:0 auto;padding:22px 20px 40px;display:flex;flex-direction:column;gap:18px}
+
+.tabbar{display:flex;gap:4px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tab-btn{flex:1;border:none;background:none;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:700;font-size:13px;color:var(--ink-soft);padding:10px 6px;border-radius:10px;cursor:pointer}
+.tab-btn.active{background:var(--ocean-deep);color:#fff}
+.tab-btn:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+.linklike{background:none;border:none;padding:0;margin:0;font:inherit;color:var(--ocean-deep);text-decoration:underline;cursor:pointer}
+
+/* ---- 空車カレンダー ---- */
+#screenCalendar{display:flex;flex-direction:column;gap:18px}
+#screenCalendar .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#screenCalendar .topbar h1{font-size:20px;font-weight:700}
+#screenCalendar .today-chip{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 10px;box-shadow:var(--shadow);font-size:13px;font-weight:600;white-space:nowrap}
+#screenCalendar .today-chip .dot{width:10px;height:10px;border-radius:50%;background:var(--status-available-bg);border:2px solid var(--ink-soft);flex:none}
+#screenCalendar .card{padding:20px 20px 18px;border-radius:20px}
+#screenCalendar .instruction{display:flex;align-items:flex-start;gap:10px;background:var(--ocean-pale);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--ocean-deep);font-weight:600;line-height:1.6}
+#screenCalendar .instruction .num{flex:none;width:20px;height:20px;border-radius:50%;background:var(--ocean-deep);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
+#screenCalendar .month-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:6px}
+#screenCalendar .month-nav h2{font-size:19px;font-weight:700;min-width:9em;text-align:center}
+#screenCalendar .month-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface-sunken);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#screenCalendar .month-nav button:hover{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+#screenCalendar .month-nav button:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+#screenCalendar .month-nav button:disabled{opacity:.35;cursor:default;background:var(--surface-sunken);color:var(--ink);border-color:var(--line)}
+#screenCalendar .season-banner{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 14px;font-size:11.5px;font-weight:700;color:var(--coral);min-height:16px}
+#screenCalendar .season-banner .bar{width:14px;height:4px;border-radius:2px;background:var(--coral);flex:none}
+#screenCalendar .season-banner[hidden]{display:none}
+#screenCalendar .weekday-row{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:12px;font-weight:600;color:var(--ink-soft);padding:0 0 6px}
+#screenCalendar .weekday-row .sun{color:var(--coral)}
+#screenCalendar .weekday-row .sat{color:var(--ocean-deep)}
+#screenCalendar .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+#screenCalendar .day{position:relative;aspect-ratio:1/.98;border-radius:10px;background:var(--status-available-bg);color:var(--status-available-fg);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:7px 0 0;gap:1px;overflow:hidden;border:none;font:inherit;width:100%;-webkit-appearance:none;appearance:none}
+#screenCalendar .day.outside{visibility:hidden}
+#screenCalendar .day::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:transparent}
+#screenCalendar .day.season-peak::before{background:var(--coral)}
+#screenCalendar .day .daynum{align-self:flex-start;margin-left:7px;font-size:11px;font-weight:600;opacity:.75}
+#screenCalendar .day .symbol{flex:1;display:flex;align-items:center;justify-content:center;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-size:20px;font-weight:700;line-height:1}
+#screenCalendar .day.status-occupied{background:var(--status-occupied-bg);color:var(--status-occupied-fg);box-shadow:none;cursor:not-allowed}
+#screenCalendar .day.past{background:var(--surface-sunken);color:var(--ink-soft);box-shadow:none;cursor:default}
+#screenCalendar .day.past.status-occupied{background:var(--surface-sunken);color:var(--ink-soft)}
+#screenCalendar .day.is-today{box-shadow:inset 0 0 0 2px var(--coral)}
+#screenCalendar .day.status-occupied.is-today{box-shadow:inset 0 0 0 2.5px var(--coral)}
+#screenCalendar .day.selectable{cursor:pointer}
+#screenCalendar .day.selectable:hover{box-shadow:inset 0 0 0 2px var(--ocean)}
+#screenCalendar .day.selectable:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+#screenCalendar .day.is-in-range{background:var(--ocean-pale)}
+#screenCalendar .day.is-start,#screenCalendar .day.is-end{box-shadow:inset 0 0 0 2.5px var(--coral) !important}
+#screenCalendar .day.is-start::after,#screenCalendar .day.is-end::after{content:attr(data-pin);position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:900;color:var(--coral)}
+#screenCalendar .legend{display:flex;flex-direction:column;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+#screenCalendar .legend-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+#screenCalendar .legend-row-label{font-size:11px;font-weight:700;color:var(--ink-soft);width:100%}
+#screenCalendar .legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);font-weight:500}
+#screenCalendar .swatch{width:22px;height:22px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-size:13px;font-weight:700;position:relative;overflow:hidden}
+#screenCalendar .swatch.status-available{background:var(--status-available-bg);color:var(--status-available-fg);box-shadow:inset 0 0 0 1px var(--line)}
+#screenCalendar .swatch.status-occupied{background:var(--status-occupied-bg);color:var(--status-occupied-fg)}
+#screenCalendar .swatch.season-peak{background:var(--coral-pale);box-shadow:inset 0 0 0 1px var(--line)}
+#screenCalendar .swatch.season-peak::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--coral)}
+#screenCalendar .swatch.season-regular{background:var(--surface-sunken);box-shadow:inset 0 0 0 1px var(--line)}
+#screenCalendar .footnote{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink-soft);padding:0 4px}
+#screenCalendar .footnote p{margin:0}
+#screenCalendar .selection-panel{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+#screenCalendar .sel-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface-sunken);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+#screenCalendar .sel-row .sel-label{font-size:12px;font-weight:700;color:var(--ink-soft)}
+#screenCalendar .sel-row .sel-value{font-family:"Zen Maru Gothic",sans-serif;font-size:14px;font-weight:900;color:var(--ocean-deep)}
+#screenCalendar .sel-row .sel-value.placeholder{color:var(--ink-soft);font-family:inherit;font-weight:600;font-size:12.5px}
+#screenCalendar .time-field{display:flex;flex-direction:column;gap:8px}
+#screenCalendar .time-field-label{font-size:11.5px;font-weight:700;color:var(--ink)}
+#screenCalendar .time-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#screenCalendar input[type="time"]{font-family:inherit;font-size:13.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+#screenCalendar .msg-box{display:flex;gap:8px;align-items:flex-start;background:var(--coral-pale);color:#B24A31;border-radius:12px;padding:11px 14px;font-size:12.5px;font-weight:600;margin-top:12px}
+#screenCalendar .msg-box[hidden]{display:none}
+#screenCalendar .sel-actions{display:flex;gap:10px;align-items:center}
+#screenCalendar .reset-link{font-size:12.5px;font-weight:700;color:var(--ink-soft);background:none;border:none;text-decoration:underline;cursor:pointer;padding:6px 2px}
+#screenCalendar .proceed-btn{flex:1;font-family:"Zen Maru Gothic",sans-serif;font-size:14.5px;font-weight:900;color:#fff;background:var(--ocean-deep);border:none;border-radius:12px;padding:13px 16px;cursor:pointer}
+#screenCalendar .proceed-btn:hover{background:var(--ocean)}
+#screenCalendar .proceed-btn:disabled{opacity:.45;cursor:default}
+@media (max-width:420px){
+  #screenCalendar .day{aspect-ratio:1/1.12;padding-top:5px}
+  #screenCalendar .day .symbol{font-size:16px}
+  #screenCalendar .day .daynum{font-size:10px}
+  #screenCalendar .topbar h1{font-size:18px}
+}
+
+/* ---- 料金見積もり ---- */
+#screenEstimate{line-height:1.7}
+#screenEstimate .est-hero{padding:0 0 22px;border-bottom:1px solid var(--line)}
+#screenEstimate .est-hero h1{font-size:24px;font-weight:900}
+#screenEstimate .est-hero p{margin:10px 0 0;color:var(--ink-soft);font-size:14px;max-width:52ch}
+#screenEstimate .est-main{padding-top:26px;display:flex;flex-direction:column;gap:20px}
+#screenEstimate .card{padding:20px;border-radius:16px}
+#screenEstimate h2.card-title{font-size:15px;font-weight:700;color:var(--ocean-deep);margin-bottom:16px}
+#screenEstimate .field{margin-bottom:18px}
+#screenEstimate .field:last-child{margin-bottom:0}
+#screenEstimate .field-hint{font-size:11.5px;color:var(--ink-soft);margin:6px 0 0}
+#screenEstimate .dt-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#screenEstimate .dt-field label{display:block;font-size:11.5px;color:var(--ink-soft);margin-bottom:5px}
+#screenEstimate input[type="datetime-local"]{width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface-sunken);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+#screenEstimate input[type="datetime-local"]:focus-visible{outline:2px solid var(--ocean);outline-offset:1px}
+#screenEstimate input[type="datetime-local"]:disabled{background:var(--ocean-pale);color:var(--ocean-deep);font-weight:700;opacity:1;-webkit-text-fill-color:var(--ocean-deep)}
+#screenEstimate .duration-readout{margin-top:12px;display:flex;align-items:baseline;gap:8px;background:var(--ocean-pale);border-radius:10px;padding:10px 14px}
+#screenEstimate .duration-readout .label{font-size:11.5px;color:var(--ocean-deep);font-weight:700}
+#screenEstimate .duration-readout .value{font-family:"Zen Maru Gothic",sans-serif;font-size:16px;font-weight:900;color:var(--ocean-deep)}
+#screenEstimate .duration-readout.error{background:var(--coral-pale)}
+#screenEstimate .duration-readout.error .label,#screenEstimate .duration-readout.error .value{color:#B24A31}
+#screenEstimate .opt-check{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+#screenEstimate .opt-check:first-of-type{border-top:none;padding-top:0}
+#screenEstimate .opt-check input{margin-top:3px;width:17px;height:17px;accent-color:var(--ocean);flex:none;cursor:pointer}
+#screenEstimate .opt-check .opt-body{flex:1}
+#screenEstimate .opt-check .opt-name{font-size:13.5px;font-weight:700}
+#screenEstimate .opt-check .opt-desc{font-size:12px;color:var(--ink-soft);margin-top:2px}
+#screenEstimate .opt-check .opt-price{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:14px;color:var(--ocean-deep);white-space:nowrap;text-align:right}
+#screenEstimate .opt-check .opt-price small{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:600;font-size:10px;color:var(--ink-soft)}
+#screenEstimate .shuttle-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#screenEstimate .shuttle-field label{display:block;font-size:11.5px;color:var(--ink-soft);margin-bottom:5px}
+#screenEstimate select{width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--surface-sunken);border:1px solid var(--line);border-radius:9px;padding:9px 28px 9px 10px;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0l5 6 5-6z' fill='%234C7480'/></svg>");background-repeat:no-repeat;background-position:right 12px center}
+#screenEstimate select:focus-visible{outline:2px solid var(--ocean);outline-offset:1px}
+#screenEstimate .result-card{background:var(--ocean-deep);color:#fff;border-radius:18px;padding:22px 22px 20px;box-shadow:var(--shadow)}
+#screenEstimate .result-label{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ocean-pale)}
+#screenEstimate .result-total{font-family:"Zen Maru Gothic",sans-serif;font-size:34px;font-weight:900;line-height:1.2}
+#screenEstimate .result-total small{font-size:14px;font-weight:700;margin-right:4px}
+#screenEstimate .result-sub{font-size:11.5px;color:var(--ocean-pale);margin-top:2px}
+#screenEstimate .breakdown{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;gap:8px}
+#screenEstimate .breakdown-row{display:flex;justify-content:space-between;gap:12px;font-size:12.5px}
+#screenEstimate .breakdown-row .k{color:var(--ocean-pale)}
+#screenEstimate .breakdown-row .v{font-weight:700;white-space:nowrap}
+#screenEstimate .breakdown-row.consult .v{color:#FFD9C9}
+#screenEstimate .proceed-btn{width:100%;margin-top:18px;font-family:"Zen Maru Gothic",sans-serif;font-size:15px;font-weight:900;color:var(--ocean-deep);background:#fff;border:none;border-radius:12px;padding:13px 16px;cursor:pointer;box-shadow:0 6px 18px -6px rgba(0,0,0,.35)}
+#screenEstimate .proceed-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#screenEstimate .proceed-btn:disabled{opacity:.5;cursor:default;box-shadow:none}
+#screenEstimate .notice-box{background:var(--coral-pale);border-radius:12px;padding:12px 14px;font-size:12.5px;color:#7A3320}
+#screenEstimate .notice-box b{display:block;margin-bottom:2px}
+#screenEstimate .notice-box[hidden]{display:none}
+#screenEstimate .avail-banner{display:flex;align-items:center;gap:14px;width:100%;margin-top:18px;background:var(--ocean-deep);color:#fff;border:none;border-radius:16px;padding:16px 18px;text-align:left;font:inherit;box-shadow:var(--shadow);cursor:pointer}
+#screenEstimate .avail-banner:focus-visible{outline:2px solid var(--ocean);outline-offset:2px}
+#screenEstimate .avail-banner-icon{flex:none;font-size:26px;line-height:1}
+#screenEstimate .avail-banner-body{flex:1}
+#screenEstimate .avail-banner-title{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:15px}
+#screenEstimate .avail-banner-desc{font-size:12px;color:var(--ocean-pale);margin-top:4px;line-height:1.6}
+#screenEstimate .avail-banner-arrow{flex:none;font-size:20px;font-weight:900}
+#screenEstimate .avail-banner.locked{background:var(--ocean)}
+#screenEstimate .dt-warning{display:flex;gap:7px;align-items:flex-start;margin-top:10px;font-size:12px;color:#B24A31}
+#screenEstimate .dt-warning[hidden]{display:none}
+#screenEstimate .foot-note{font-size:12px;color:var(--ink-soft)}
+#screenEstimate .foot-note ul{margin:6px 0 0;padding-left:1.2em}
+#screenEstimate .foot-note li{margin-bottom:3px}
+#screenEstimate .modal-backdrop{position:fixed;inset:0;background:rgba(11,59,69,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:40}
+#screenEstimate .modal-backdrop[hidden]{display:none}
+#screenEstimate .modal{width:100%;max-width:480px;max-height:88vh;overflow-y:auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 20px 60px -20px rgba(0,0,0,.4)}
+#screenEstimate .modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#screenEstimate .modal-head h2{font-size:17px;font-weight:900}
+#screenEstimate .modal-close{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface-sunken);color:var(--ink-soft);font-size:13px;cursor:pointer}
+#screenEstimate .modal-lede{font-size:13px;color:var(--ink-soft);margin:10px 0 14px}
+#screenEstimate .summary-text{width:100%;font-family:"Noto Sans JP",monospace;font-size:12.5px;line-height:1.6;color:var(--ink);background:var(--surface-sunken);border:1px solid var(--line);border-radius:12px;padding:14px;resize:vertical}
+#screenEstimate .modal-actions{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+#screenEstimate .copy-btn{width:100%;font-family:"Zen Maru Gothic",sans-serif;font-size:14px;font-weight:900;color:#fff;background:var(--ocean);border:none;border-radius:11px;padding:12px 16px;cursor:pointer}
+#screenEstimate .copy-btn:hover,#screenEstimate .copy-btn.copied{background:var(--ocean-deep)}
+#screenEstimate .line-btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:14px;color:#fff;background:var(--line-green);border-radius:11px;padding:12px 16px}
+@media (max-width:480px){
+  #screenEstimate .est-hero h1{font-size:21px}
+  #screenEstimate .dt-row,#screenEstimate .shuttle-grid{grid-template-columns:1fr}
+  #screenEstimate .result-total{font-size:28px}
+}
