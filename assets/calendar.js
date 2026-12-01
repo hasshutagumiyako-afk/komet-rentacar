@@ -233,7 +233,6 @@
   var totalValue = document.getElementById("total-value");
   var resultSub = document.getElementById("result-sub");
   var breakdownEl = document.getElementById("breakdown");
-  var consultNotice = document.getElementById("consult-notice");
   var estBtn = document.getElementById("proceed-btn");
   var modalBackdrop = document.getElementById("modal-backdrop");
   var modalClose = document.getElementById("modal-close");
@@ -250,9 +249,6 @@
   document.getElementById("price-noc").firstChild.textContent = priceText(O.noc.price);
   document.getElementById("price-seat").firstChild.textContent = priceText(O.childseat.price);
   document.getElementById("price-stroller").firstChild.textContent = priceText(O.stroller.price);
-  Array.prototype.forEach.call(document.querySelectorAll(".shimoji-opt"), function (o) {
-    o.textContent = "下地島空港（¥" + yen(O.shimojiAirport.price) + " 片道）";
-  });
 
   function fmtDateTime(d) {
     return d.getFullYear() + "/" + pad(d.getMonth() + 1) + "/" + pad(d.getDate()) + "(" + WEEKDAYS[d.getDay()] + ") " + pad(d.getHours()) + ":" + pad(d.getMinutes());
@@ -320,14 +316,14 @@
   }
 
   function shuttleCost(place) {
-    if (place === "miyako") return 0;
+    if (place === "miyako") return O.miyakoAirport.price;
     if (place === "shimoji") return O.shimojiAirport.price;
-    return null; // 宿泊施設：要相談
+    return O.island.price;
   }
   function shuttleLabel(place) {
     if (place === "miyako") return "宮古空港";
     if (place === "shimoji") return "下地島空港";
-    return "宿泊施設（要相談）";
+    return "島内（宿泊施設など）";
   }
 
   function renderEstimate() {
@@ -340,7 +336,6 @@
       totalValue.textContent = "—";
       resultSub.textContent = "";
       breakdownEl.innerHTML = "";
-      consultNotice.hidden = true;
       lastEstimate = null;
       estBtn.disabled = true;
       return;
@@ -362,32 +357,28 @@
     var strollerAmount = strollerCheck.checked ? O.stroller.price : 0;
 
     var pickup = pickupSelect.value, dropoff = dropoffSelect.value;
-    var pc = shuttleCost(pickup), dc = shuttleCost(dropoff);
-    var needsConsult = (pc === null || dc === null);
-    var shuttleAmount = (pc || 0) + (dc || 0);
+    var shuttleAmount = shuttleCost(pickup) + shuttleCost(dropoff);
 
     var total = base.amount + cdwAmount + seatAmount + strollerAmount + shuttleAmount;
     totalValue.textContent = yen(total);
-    resultSub.textContent = base.seasonText + " · " + durationText + (needsConsult ? " · 宿泊施設への送迎は含みません" : "");
+    resultSub.textContent = base.seasonText + " · " + durationText;
 
     var rows = [];
     rows.push(["基本料金（" + base.label + "）", yen(base.amount) + "円"]);
     if (cdwCheck.checked) rows.push(["NOC・免責補償（" + cdwBlocks + "×24時間）", yen(cdwAmount) + "円"]);
     if (seatCheck.checked) rows.push(["チャイルド／ジュニアシート", seatAmount === 0 ? "無料" : yen(seatAmount) + "円"]);
     if (strollerCheck.checked) rows.push(["ベビーカー", yen(strollerAmount) + "円"]);
-    rows.push(["送迎（お迎え：" + shuttleLabel(pickup) + " / お送り：" + shuttleLabel(dropoff) + "）", needsConsult ? yen(shuttleAmount) + "円 + 要相談分" : yen(shuttleAmount) + "円"]);
-    breakdownEl.innerHTML = rows.map(function (r, i) {
-      var consult = needsConsult && i === rows.length - 1;
-      return '<div class="breakdown-row' + (consult ? " consult" : "") + '"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + "</span></div>";
+    rows.push(["送迎（お迎え：" + shuttleLabel(pickup) + " / お送り：" + shuttleLabel(dropoff) + "）", shuttleAmount === 0 ? "無料" : yen(shuttleAmount) + "円"]);
+    breakdownEl.innerHTML = rows.map(function (r) {
+      return '<div class="breakdown-row"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + "</span></div>";
     }).join("");
-    consultNotice.hidden = !needsConsult;
 
     lastEstimate = {
       seasonText: base.seasonText, start: start, end: end, durationText: durationText, base: base,
       cdwChecked: cdwCheck.checked, cdwBlocks: cdwBlocks, cdwAmount: cdwAmount,
       seatChecked: seatCheck.checked, seatAmount: seatAmount,
       strollerChecked: strollerCheck.checked, strollerAmount: strollerAmount,
-      pickup: pickup, dropoff: dropoff, needsConsult: needsConsult, shuttleAmount: shuttleAmount,
+      pickup: pickup, dropoff: dropoff, shuttleAmount: shuttleAmount,
       total: total, lockedFromCalendar: lockedFromCalendar
     };
   }
@@ -418,12 +409,8 @@
     if (e.cdwChecked) L.push("NOC・免責補償（" + e.cdwBlocks + "×24時間）：" + yen(e.cdwAmount) + "円");
     if (e.seatChecked) L.push("チャイルド／ジュニアシート：" + (e.seatAmount === 0 ? "無料" : yen(e.seatAmount) + "円"));
     if (e.strollerChecked) L.push("ベビーカー：" + yen(e.strollerAmount) + "円");
-    L.push("送迎：" + yen(e.shuttleAmount) + "円" + (e.needsConsult ? "（宿泊施設の分は要相談）" : ""));
+    L.push("送迎：" + (e.shuttleAmount === 0 ? "無料" : yen(e.shuttleAmount) + "円"));
     L.push("合計金額（税込）：" + yen(e.total) + "円");
-    if (e.needsConsult) {
-      L.push("");
-      L.push("※宿泊施設への送迎を選んでいます。送迎料金は別途ご相談ください。");
-    }
     L.push("");
     L.push("※この内容は概算です。ご予約は、確定のご連絡で成立します。");
     return L.join("\n");

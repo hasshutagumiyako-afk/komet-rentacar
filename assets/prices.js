@@ -18,8 +18,8 @@ window.KOMET_PRICES = {
     stroller:    { name: "ベビーカー", price: 1000, unit: "期間中・1台" },
     seatOnly:    { name: "チャイルドシート／ジュニアシートのみのレンタル", price: 1000, unit: "24時間ごと" },
     miyakoAirport:  { name: "宮古空港 送迎", price: 0, unit: "" },
-    shimojiAirport: { name: "下地島空港 送迎", price: 500, unit: "片道" },
-    hotelMax:    { name: "宿泊施設への送迎", price: 1000, unit: "片道・最大" }
+    shimojiAirport: { name: "下地島空港 送迎", price: 0, unit: "" },
+    island:      { name: "島内の送迎", price: 0, unit: "" }
   }
 };
 window.komet = window.komet || {};
