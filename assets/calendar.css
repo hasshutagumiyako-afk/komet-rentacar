@@ -166,3 +166,15 @@
   #screenEstimate .dt-row,#screenEstimate .shuttle-grid{grid-template-columns:1fr}
   #screenEstimate .result-total{font-size:28px}
 }
+
+/* 押しやすさ（高さ44px以上） */
+.tab-btn,.linklike,#screenCalendar .reset-link,#screenCalendar .proceed-btn,#screenCalendar input[type="time"],#screenEstimate input[type="datetime-local"],#screenEstimate select,#screenEstimate .proceed-btn,#screenEstimate .copy-btn,#screenEstimate .line-btn,#screenEstimate .opt-check{min-height:44px}
+#screenEstimate .line-btn{display:flex;align-items:center;justify-content:center}
+#screenCalendar .month-nav button,#screenEstimate .modal-close{width:44px;height:44px}
+#screenCalendar .day{min-height:46px}
+@media (max-width:420px){
+  .cal-wrap{padding-left:12px;padding-right:12px}
+  #screenCalendar .card{padding-left:10px;padding-right:10px}
+  #screenCalendar .grid{gap:3px}
+}
+#screenEstimate .avail-banner.locked .avail-banner-desc{color:#fff}

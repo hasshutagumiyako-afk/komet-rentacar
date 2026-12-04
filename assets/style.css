@@ -1,8 +1,8 @@
 :root{
   --ink:#0B3B45; --ink-soft:#4C7480; --paper:#FFFFFF; --cream:#FDF7E8;
-  --surface-sunken:#F2FBFA; --line:#D9EFEC; --ocean-pale:#DFF6F1; --ocean:#0FA79B;
-  --ocean-deep:#0A5C66; --sky:#22A6D1; --star:#FFD84D; --coral:#FF7A59;
-  --line-green:#06C755;
+  --surface-sunken:#F2FBFA; --line:#D9EFEC; --ocean-pale:#DFF6F1; --ocean:#0A7F76;
+  --ocean-deep:#0A5C66; --sky:#22A6D1; --star:#FFD84D; --coral:#B24A31;
+  --line-green:#05803A;
   --shadow:0 1px 2px rgba(10,92,102,.05),0 10px 28px -14px rgba(10,92,102,.22);
 }
 *{box-sizing:border-box}
@@ -159,3 +159,18 @@ details.q .a::before{content:"A";flex:none;width:24px;height:24px;border-radius:
 @media (max-width:720px){.tiles{grid-template-columns:1fr}.noc{grid-template-columns:1fr}.opt-row{flex-direction:column}.opt-price{text-align:left}}
 
 h1,h2,h3,.block-title{word-break:auto-phrase;overflow-wrap:anywhere}
+
+/* 押しやすさ（高さ44px以上） */
+.btn-line,.site-nav a,.catnav a,.site-footer .links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.site-footer .links{row-gap:0}
+
+/* スマホ：メニューを全部見せる。上に固定しない（画面をふさがないため） */
+@media (max-width:720px){
+  .site-header{position:static}
+  .site-header .bar{flex-wrap:wrap;justify-content:space-between;gap:8px;padding:8px 12px}
+  .site-header .brand span{display:inline}
+  .site-nav{order:3;flex:0 0 100%;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;overflow:visible;padding:0}
+  .site-nav a{grid-column:span 2;padding:4px 2px;font-size:12px;white-space:normal;text-align:center;line-height:1.3}
+  .site-nav a:nth-child(n+4){grid-column:span 3}
+}
+.site-header .brand{min-height:44px}
